@@ -14,6 +14,7 @@ import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun LoginScreen(
+    onLoginSuccess: () -> Unit,
     modifier: Modifier = Modifier,
     loginViewModel: LoginViewModel = koinViewModel()
 ) {
@@ -38,6 +39,7 @@ fun LoginScreen(
             onSubmit = {
                 loginViewModel.login(username, password, onSuccess = {
                     Toast.makeText(context, "Login Success", Toast.LENGTH_SHORT).show()
+                    onLoginSuccess()
                 }) { errorMsg ->
                     Toast.makeText(context, errorMsg, Toast.LENGTH_SHORT).show()
                 }

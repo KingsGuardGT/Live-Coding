@@ -19,7 +19,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MiniERPTheme {
-
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    MiniERPApp(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
         }
     }
