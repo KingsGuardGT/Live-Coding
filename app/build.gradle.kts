@@ -53,6 +53,10 @@ dependencies {
 
     //Koin
     implementation(libs.koin.android)
+    implementation(libs.koin.compose)
+
+    //Material Icons
+    implementation(libs.material.icons.extended)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
