@@ -4,6 +4,7 @@ import android.app.Application
 import com.seucom.minierp.core.di.networkModule
 import com.seucom.minierp.core.di.repositoryModule
 import com.seucom.minierp.di.useCaseModule
+import com.seucom.minierp.di.viewModelModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -19,7 +20,8 @@ class MyApplication: Application() {
                 listOf(
                     networkModule,
                     repositoryModule,
-                    useCaseModule
+                    useCaseModule,
+                    viewModelModule
                 )
             )
         }
