@@ -17,12 +17,11 @@ import com.seucom.minierp.ui.theme.MiniERPTheme
 
 @Composable
 fun MiniERPApp(
-    modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController()
 ) {
     MiniERPTheme {
         Surface(
-            modifier = modifier.fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             color = MaterialTheme.colorScheme.background
         ) {
             MiniERPNavHost(navController = navController)
