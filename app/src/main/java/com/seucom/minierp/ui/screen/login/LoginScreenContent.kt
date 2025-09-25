@@ -20,6 +20,7 @@ import com.seucom.minierp.ui.theme.MiniERPTheme
 fun LoginScreenContent(
     username: String,
     password: String,
+    isLoading: Boolean,
     onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
     onSubmit: () -> Unit,
@@ -37,7 +38,7 @@ fun LoginScreenContent(
             DefaultTextField(
                 label = "",
                 text = username,
-                isEnabled = true,
+                isEnabled = !isLoading,
                 isError = false,
                 errorMsg = "",
                 isHideInput = false,
@@ -48,7 +49,7 @@ fun LoginScreenContent(
             DefaultTextField(
                 label = "",
                 text = password,
-                isEnabled = true,
+                isEnabled = !isLoading,
                 isError = false,
                 errorMsg = "",
                 isHideInput = true,
@@ -58,7 +59,7 @@ fun LoginScreenContent(
             DefaultButton(
                 text = stringResource(R.string.login),
                 onSubmit = onSubmit,
-                isEnabled = true,
+                isEnabled = !isLoading,
                 modifier = Modifier.padding(top = 8.dp)
             )
         }
@@ -72,6 +73,7 @@ private fun LoginScreenContentPreview() {
         LoginScreenContent(
             username = "",
             password = "",
+            isLoading = false,
             onUsernameChange = {},
             onPasswordChange = {},
             onSubmit = {}

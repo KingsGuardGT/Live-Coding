@@ -10,6 +10,6 @@ interface ApiService {
     @POST("api/v1/auth/login")
     suspend fun login(
         @Field("usr_nama") username: String,
-        @Field("usr_password") password: String
+        @Field("usr_pswd") password: String
     ): LoginResponse
 }
