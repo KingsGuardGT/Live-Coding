@@ -21,6 +21,7 @@ fun LoginScreen(
         password = password,
         onUsernameChange = { username = it },
         onPasswordChange = { password = it },
+        onSubmit = {},
         modifier = modifier
     )
 }

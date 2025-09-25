@@ -7,8 +7,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.seucom.minierp.R
+import com.seucom.minierp.ui.components.DefaultButton
 import com.seucom.minierp.ui.components.DefaultTextField
 import com.seucom.minierp.ui.components.DefaultTitle
 import com.seucom.minierp.ui.theme.MiniERPTheme
@@ -19,11 +22,12 @@ fun LoginScreenContent(
     password: String,
     onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
+    onSubmit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Box(
         contentAlignment = Alignment.Center,
-        modifier = Modifier.fillMaxSize()
+        modifier = modifier.fillMaxSize()
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -39,7 +43,7 @@ fun LoginScreenContent(
                 isHideInput = false,
                 placeholder = "",
                 newValue = { onUsernameChange(it) },
-                modifier = Modifier.padding(top = 32.dp)
+                modifier = Modifier.padding(top = 16.dp)
             )
             DefaultTextField(
                 label = "",
@@ -50,6 +54,12 @@ fun LoginScreenContent(
                 isHideInput = true,
                 placeholder = "",
                 newValue = { onPasswordChange(it) },
+            )
+            DefaultButton(
+                text = stringResource(R.string.login),
+                onSubmit = onSubmit,
+                isEnabled = true,
+                modifier = Modifier.padding(top = 8.dp)
             )
         }
     }
@@ -63,7 +73,8 @@ private fun LoginScreenContentPreview() {
             username = "",
             password = "",
             onUsernameChange = {},
-            onPasswordChange = {}
+            onPasswordChange = {},
+            onSubmit = {}
         )
     }
 }
