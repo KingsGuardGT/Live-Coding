@@ -21,4 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Mini ERP"
 include(":app")
- 
+include(":core")
