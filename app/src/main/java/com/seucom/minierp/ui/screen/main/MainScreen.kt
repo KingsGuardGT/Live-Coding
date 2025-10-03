@@ -11,14 +11,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
 import com.seucom.minierp.R
 import com.seucom.minierp.core.domain.model.MenuModel
 import com.seucom.minierp.ui.components.itemlist.MenuListItem
+import com.seucom.minierp.ui.navigation.HilangBarangList
 import com.seucom.minierp.ui.theme.MiniERPTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun MainScreen() {
+fun MainScreen(navController: NavController) {
     val listMenu = listOf(
         MenuModel(
             id = 1,
@@ -53,7 +55,11 @@ fun MainScreen() {
             items(listMenu, key = { it.id }) { menu ->
                 MenuListItem(
                     menu = menu,
-                    onClicked = {  }
+                    onClicked = {
+                        if (menu.id == 1) {
+                            navController.navigate(HilangBarangList.route)
+                        }
+                    }
                 )
             }
         }
@@ -64,6 +70,7 @@ fun MainScreen() {
 @Composable
 private fun MainScreenPreview() {
     MiniERPTheme {
-        MainScreen()
+        // Preview does not support navigation, so pass a dummy controller
+        MainScreen(navController = androidx.navigation.compose.rememberNavController())
     }
 }

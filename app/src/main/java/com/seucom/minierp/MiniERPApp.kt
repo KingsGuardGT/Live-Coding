@@ -11,6 +11,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.seucom.minierp.ui.navigation.Login
 import com.seucom.minierp.ui.navigation.Main
+import com.seucom.minierp.ui.navigation.HilangBarangList
+import com.seucom.minierp.ui.navigation.HilangBarangCreate
+import com.seucom.minierp.ui.navigation.HilangBarangView
+import org.koin.androidx.compose.koinViewModel
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangListScreen
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangCreateScreen
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangViewScreen
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangListViewModel
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangCreateViewModel
+import com.seucom.minierp.ui.screen.hilangBarang.HilangBarangDetailViewModel
 import com.seucom.minierp.ui.screen.login.LoginScreen
 import com.seucom.minierp.ui.screen.main.MainScreen
 import com.seucom.minierp.ui.theme.MiniERPTheme
@@ -41,7 +51,34 @@ fun MiniERPNavHost(navController: NavHostController) {
             })
         }
         composable(route = Main.route) {
-            MainScreen()
+            MainScreen(navController = navController)
+        }
+        composable(route = HilangBarangList.route) {
+            val vm: HilangBarangListViewModel = koinViewModel()
+            HilangBarangListScreen(
+                viewModel = vm,
+                onTransactionClick = { id ->
+                    if (id.isNotBlank()) {
+                        navController.navigate(HilangBarangView.createRoute(id))
+                    }
+                }
+            )
+        }
+        composable(route = HilangBarangCreate.route) {
+            val vm: HilangBarangCreateViewModel = koinViewModel()
+            HilangBarangCreateScreen(
+                viewModel = vm,
+                onBack = { navController.popBackStack() },
+                onTransactionCreated = { navController.popBackStack() },
+                onSessionExpired = {
+                    navController.navigateAndClearAllScreen(Login.route)
+                }
+            )
+        }
+        composable(route = HilangBarangView.route) { backStackEntry ->
+            val vm: HilangBarangDetailViewModel = koinViewModel()
+            val id = backStackEntry.arguments?.getString("transactionId") ?: ""
+            HilangBarangViewScreen(viewModel = vm, transactionId = id, onBack = { navController.popBackStack() })
         }
     }
 }

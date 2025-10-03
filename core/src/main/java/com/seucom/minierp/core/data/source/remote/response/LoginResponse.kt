@@ -19,3 +19,20 @@ data class LoginData(
 	@field:SerializedName("token")
 	val token: String? = null
 )
+
+data class HilangBarangTransaction(
+    val id: String,
+    val date: Long,
+    val warehouseId: String,
+    val warehouseName: String,
+    val notes: String = "",
+    val items: List<HilangBarangItem> = emptyList(),
+    val totalCost: Double = 0.0
+)
+
+data class HilangBarangItem(
+    val productId: String,
+    val productName: String,
+    val qty: Int = 0,
+    val cost: Double = 0.0
+)

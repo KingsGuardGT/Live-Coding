@@ -5,6 +5,7 @@ import com.seucom.minierp.core.di.networkModule
 import com.seucom.minierp.core.di.repositoryModule
 import com.seucom.minierp.di.useCaseModule
 import com.seucom.minierp.di.viewModelModule
+import com.seucom.minierp.di.hilangBarangModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -21,7 +22,8 @@ class MyApplication: Application() {
                     networkModule,
                     repositoryModule,
                     useCaseModule,
-                    viewModelModule
+                    viewModelModule,
+                    hilangBarangModule
                 )
             )
         }
